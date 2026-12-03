@@ -28,7 +28,13 @@ def write_file?; !DRY_RUN; end
 
 # The wins hash holds one cumulative snapshot per NFL week, keyed to that week's
 # Monday, which is why this is run on Tuesdays after Monday Night Football.
-def snapshot_date; Date.today.prev_day; end
+# Keying to the most recent Monday (rather than "yesterday") means a run that
+# GitHub delays past Tuesday overwrites that week's snapshot instead of adding
+# a duplicate one, which would make every team's streak read as a loss.
+def snapshot_date
+  today = Date.today
+  today - ((today.wday - 1) % 7)
+end
 
 def season_year(today = Date.today)
   today.month < 3 ? today.year - 1 : today.year
@@ -257,8 +263,8 @@ def fetch_all_wins
 end
 
 unless Date.today.tuesday?
-  warn "Warning: today is #{Date.today.strftime('%A')}. Snapshots are keyed to the previous " \
-       "day (#{snapshot_date}) and the season is scored one run per week, on Tuesday."
+  warn "Warning: today is #{Date.today.strftime('%A')}. Snapshots are keyed to the most recent " \
+       "Monday (#{snapshot_date}) and the season is scored one run per week, on Tuesday."
 end
 
 fetch_all_wins if fetch_wins?
