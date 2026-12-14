@@ -21,7 +21,7 @@ CHART_POINTS    = 10
 
 # The NBA Cup final is not counted in the standings, so its winner is credited
 # one extra win here. Set to the team name (e.g. 'Knicks') once it's decided.
-NBA_CUP_WINNER = nil
+NBA_CUP_WINNER = 'Celtics'
 
 # Run with --dry-run to print what would change without writing any file, and
 # --no-fetch to rebuild the table and chart from the existing nba.json.
